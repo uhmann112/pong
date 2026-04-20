@@ -30,7 +30,7 @@ public class GamePanel extends JPanel implements KeyListener {
     private int ballSpeedX;
     private int ballSpeedY;
 
-    //public Player plr; nope
+    //public Player plr;
     public Ai ai;
     public int aiMode=1;
     public boolean aiNeedsCalc =false;
@@ -90,22 +90,34 @@ public class GamePanel extends JPanel implements KeyListener {
 
 
     @Override
-    public void keyPressed(KeyEventz
+    public void keyPressed(KeyEvent e) {
+        if (e.getKeyCode() == KeyEvent.VK_W) pShouldMove=1;
+        if (e.getKeyCode() == KeyEvent.VK_S) pShouldMove=2;
+        if (e.getKeyCode() == KeyEvent.VK_SPACE){
+            if(aiMode==2){
+                aiMode=1;
+            }else{
+                aiMode=2;
             }
         }
 
     }
     @Override
     public void keyReleased(KeyEvent e) {
-        // dein Code
+        if (e.getKeyCode() == KeyEvent.VK_W) pShouldMove=0;
+        if (e.getKeyCode() == KeyEvent.VK_S) pShouldMove=0;
     }
 
     @Override
     public void keyTyped(KeyEvent e) {
-        // leer lassen
+        
     }
 
     private void moveP(int pShouldMove){
+
+        if(pShouldMove==0){
+            playerY=playerY;
+        }
 
         if(pShouldMove==1 && (playerY)>=0 ){
             playerY-=4;
